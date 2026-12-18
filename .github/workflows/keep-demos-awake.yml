@@ -1,0 +1,42 @@
+# Render's free plan puts a web service to sleep after 15 minutes without
+# traffic, and the next visitor waits ~40 seconds. This pings the three live
+# demos linked from the portfolio during Indian office hours so recruiters
+# see them load instantly.
+#
+# Budget: Render gives 750 free instance hours per month, shared by all free
+# services. Mon-Fri 09:30-18:30 IST is about 9.25 h/day x 3 services x 23
+# weekdays = ~640 h, which leaves room for visits outside these hours.
+# Do not widen the window without redoing that sum, or Render suspends the
+# services for the rest of the month.
+#
+# GitHub disables scheduled workflows after 60 days with no repository
+# activity; re-enable it from the Actions tab if that happens.
+
+name: Keep demos awake
+
+on:
+  schedule:
+    # Every 10 minutes, 04:00-12:50 UTC (09:30-18:20 IST), Monday to Friday.
+    - cron: '*/10 4-12 * * 1-5'
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - name: Ping health endpoints
+        run: |
+          status=0
+          for url in \
+            https://ops-copilot-26od.onrender.com/healthz \
+            https://lmops-rc2c.onrender.com/healthz \
+            https://weather-advisory-bot-5evh.onrender.com/health
+          do
+            result=$(curl -s -o /dev/null -w '%{http_code} in %{time_total}s' --max-time 120 --retry 2 --retry-delay 10 "$url" || echo "failed")
+            echo "$url -> $result"
+            case "$result" in 200*) ;; *) status=1 ;; esac
+          done
+          exit $status
