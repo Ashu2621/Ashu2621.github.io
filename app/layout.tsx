@@ -15,7 +15,7 @@ const geistMono = Geist_Mono({
 export const metadata: Metadata = {
   title: 'Ashutosh Sharma — Backend Engineer',
   description:
-    'Backend engineer building reliable distributed systems and adversarially evaluating AI agents, guardrails, and production APIs.',
+    'Backend engineer (Python, Java, TypeScript) building tested, deployed services and writing evaluation tasks and verifiers for AI coding agents.',
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

@@ -20,40 +20,40 @@ const projects = [
     name: 'Ops Copilot',
     type: 'Agentic reliability system',
     summary:
-      'A bounded on-call assistant built around typed tools, read-only SQL and RAG, human-approved refunds, HMAC webhooks, and durable retries.',
-    proof: ['101 automated tests', 'Human-in-the-loop', 'Failure-safe actions'],
+      'An on-call agent for an orders and payments service: typed tools over MCP and GraphQL, common questions answered by deterministic SQL, and refunds that need a second person’s approval.',
+    proof: ['152 tests · 16/16 evals', '~3 ms SQL, 0 LLM tokens', 'Two-person refund approval'],
     stack: ['TypeScript', 'LangGraph', 'MCP'],
     href: 'https://github.com/Ashu2621/ops-copilot',
   },
   {
     index: '02',
-    name: 'LMOps',
-    type: 'Language model infrastructure',
+    name: 'GullakX',
+    type: 'Wallet ledger microservices',
     summary:
-      'A decoder-only language model built from first principles, with KV-cache parity, verified export paths, and observable inference serving.',
-    proof: ['KV-cache parity', 'ONNX + TorchScript', 'Observable serving'],
+      'Auth, wallet and statement services on a double-entry ledger, with idempotency keys, row locks in a fixed order, and a transactional outbox.',
+    proof: ['53 tests', '20 concurrent transfers, zero drift', 'Transactional outbox'],
+    stack: ['Java 21', 'Spring Boot', 'Kafka'],
+    href: 'https://github.com/Ashu2621/gullakx-fintech-microservices',
+  },
+  {
+    index: '03',
+    name: 'LMOps',
+    type: 'LLM serving infrastructure',
+    summary:
+      'A decoder-only language model built from scratch, exported to TorchScript and ONNX with parity checks, and served with continuous batching.',
+    proof: ['6.9× throughput at 16 requests', 'ONNX + TorchScript parity', '150 tests'],
     stack: ['Python', 'PyTorch', 'FastAPI'],
     href: 'https://github.com/Ashu2621/lmops',
   },
   {
-    index: '03',
-    name: 'Auction Core',
-    type: 'Concurrent transaction engine',
-    summary:
-      'A correctness-first auction backend with atomic bidding, row locks, idempotency, anti-sniping, proxy bids, and resilient payment handling.',
-    proof: ['62 assertions', '12 Prometheus metrics', 'Atomic bids'],
-    stack: ['TypeScript', 'PostgreSQL', 'Redis'],
-    href: 'https://github.com/Ashu2621/auction-core',
-  },
-  {
     index: '04',
-    name: 'GullakX',
-    type: 'Fintech microservices',
+    name: 'Weather Advisory Bot',
+    type: 'Policy-grounded agent',
     summary:
-      'A double-entry wallet ledger with deterministic lock ordering, reconciliation, transactional outbox, Kafka, and concurrency tests.',
-    proof: ['53 tests · 4 services', 'Double-entry ledger', 'Transactional outbox'],
-    stack: ['Java 21', 'Spring Boot', 'Kafka'],
-    href: 'https://github.com/Ashu2621/gullakx-fintech-microservices',
+      'An agent that answers outdoor-safety questions from the live Open-Meteo API and cites a written safety policy, running as two replicas on shared PostgreSQL and Redis.',
+    proof: ['27 offline evals in CI', 'p95 217 ms load test', 'Postgres advisory-lock fix'],
+    stack: ['Python', 'LangGraph', 'FastAPI'],
+    href: 'https://github.com/Ashu2621/weather-advisory-bot',
   },
 ];
 
@@ -83,12 +83,12 @@ const stack = [
   'TypeScript',
   'Python',
   'Spring Boot',
-  'Node.js',
+  'FastAPI',
   'PostgreSQL',
   'Redis',
   'Kafka',
   'Docker',
-  'Kubernetes',
+  'GitHub Actions',
 ];
 
 export default function Home() {
@@ -123,9 +123,9 @@ export default function Home() {
             I engineer the systems behind <em>dependable products.</em>
           </h1>
           <p className="hero-lede">
-            Backend engineer building production-grade distributed services and
-            adversarially evaluating LLM agents—where correctness, observability,
-            guardrails, and operational safety are part of the design.
+            Backend engineer (Python, Java, TypeScript) building tested, deployed
+            services—and writing evaluation tasks and tamper-resistant verifiers
+            for AI coding agents.
           </p>
 
           <div className="hero-actions">
@@ -265,20 +265,43 @@ export default function Home() {
               <div className="timeline-content">
                 <div className="timeline-heading">
                   <div>
-                    <p>Handshake AI Fellowship</p>
-                    <h3>AI Evaluation Fellow</h3>
+                    <p>Turing</p>
+                    <h3>Scientific Computing / Research Engineering Expert</h3>
                   </div>
-                  <time>Jul 2026 — Present</time>
+                  <time>Oct 2026 — Present</time>
                 </div>
                 <p>
-                  Designing adversarial evaluation tasks for frontier LLMs and
-                  agentic coding systems across databases, distributed systems,
-                  security, ETL, and performance.
+                  Building containerized benchmark tasks that test AI agents on
+                  scientific data pipelines, each with a reference pipeline and an
+                  offline pytest verifier.
                 </p>
                 <ul>
-                  <li><strong>Accepted</strong> containerised evaluation tasks</li>
-                  <li><strong>15-check</strong> automated quality pipeline plus two expert reviews</li>
-                  <li><strong>Deterministic</strong> graders hardened against leakage and tampering</li>
+                  <li><strong>14</strong> containerized benchmark tasks (Python, Docker)</li>
+                  <li><strong>Tamper-resistant</strong> verifiers with held-out cases and attack tests</li>
+                  <li><strong>Release gates</strong>: independent references, ablations, tolerance calibration</li>
+                </ul>
+              </div>
+            </article>
+
+            <article className="timeline-item">
+              <div className="timeline-marker"><span>2026</span></div>
+              <div className="timeline-content">
+                <div className="timeline-heading">
+                  <div>
+                    <p>Handshake AI</p>
+                    <h3>AI Evaluation Fellow</h3>
+                  </div>
+                  <time>Jul 2026 — Oct 2026</time>
+                </div>
+                <p>
+                  Built terminal and software-engineering tasks that measure how
+                  well AI agents handle security, databases, CI/CD, ML
+                  infrastructure, and real open-source codebases.
+                </p>
+                <ul>
+                  <li><strong>52</strong> Dockerized terminal tasks; 15 accepted, 29 in review</li>
+                  <li><strong>Deterministic</strong> verifiers with SHA-256 input sealing; frontier models passed 0–1 of 5</li>
+                  <li><strong>2 Expert-tier</strong> SWE tasks from PowerDNS (C++) and RS School (TypeScript)</li>
                 </ul>
               </div>
             </article>
@@ -314,7 +337,7 @@ export default function Home() {
             <div className="education-item">
               <time>2023 — 2025</time>
               <h3>Master of Computer Applications</h3>
-              <p>Kanpur Institute of Management Studies</p>
+              <p>Kanpur Institute of Management Studies (AKTU)</p>
             </div>
             <div className="education-item">
               <time>2014 — 2017</time>
@@ -322,7 +345,7 @@ export default function Home() {
               <p>Mahatma Gandhi Chitrakoot Gramodaya Vishwavidyalaya</p>
             </div>
             <div className="education-foot">
-              <span>300+ algorithmic problems solved</span>
+              <span>184 LeetCode problems · 69 Medium · 19 Hard</span>
               <span>DSA · SQL · Spring Boot</span>
             </div>
           </aside>
