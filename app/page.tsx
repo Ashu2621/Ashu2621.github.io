@@ -66,6 +66,62 @@ const projects: Project[] = [
     demo: 'https://weather-advisory-bot-5evh.onrender.com',
     tags: ['AI agents', 'Infrastructure'],
   },
+  {
+    index: '05',
+    name: 'Finance Core System',
+    type: 'Full-stack finance platform',
+    summary:
+      'A Spring Security API with server-enforced Viewer, Analyst and Admin roles and a React 19 + TypeScript dashboard for transactions and spending analytics, shipped as one Docker image.',
+    proof: ['Idempotency keys + audit history', 'Testcontainers in CI', 'CodeQL + JaCoCo'],
+    stack: ['Spring Boot', 'React 19', 'PostgreSQL'],
+    href: 'https://github.com/Ashu2621/finance-core-system',
+    tags: ['Full-stack', 'Backend'],
+  },
+  {
+    index: '06',
+    name: 'Omya Hospital ERP',
+    type: 'Clinical operations platform',
+    summary:
+      'Patients, appointments, pharmacy and billing on a Java 21 API with JWT, RBAC and rate limiting, plus a nine-module React 19 dashboard that also runs in a demo mode.',
+    proof: ['36 tests incl. concurrency', 'Advisory-lock billing idempotency', 'Kubernetes manifests'],
+    stack: ['Java 21', 'Spring Boot', 'React 19'],
+    href: 'https://github.com/Ashu2621/omya-hospital-erp',
+    tags: ['Full-stack', 'Backend'],
+  },
+  {
+    index: '07',
+    name: 'Commerce Platform',
+    type: 'E-commerce backend',
+    summary:
+      'Catalog, order and payment APIs with idempotent orders and stock locking, a Stripe Checkout adapter with signed webhooks and reconciliation, and Terraform for AWS.',
+    proof: ['Signed, deduplicated webhooks', 'Transactional outbox', 'Terraform: ECS, RDS, ALB'],
+    stack: ['Java 17', 'Spring Boot', 'Kafka'],
+    href: 'https://github.com/Ashu2621/scaler-ecommerce-backend-spring-boot',
+    tags: ['Backend', 'Infrastructure'],
+  },
+  {
+    index: '08',
+    name: 'Auction Core',
+    type: 'Real-time auction engine',
+    summary:
+      'An English ascending-bid auction API with atomic bids under row locks, idempotency keys, server-side anti-sniping, proxy bidding and live WebSocket broadcasts.',
+    proof: ['Atomic, idempotent bids', 'Anti-sniping + proxy bids', 'WebSocket bid feed'],
+    stack: ['TypeScript', 'PostgreSQL', 'Redis'],
+    href: 'https://github.com/Ashu2621/auction-core',
+    tags: ['Backend'],
+  },
+  {
+    index: '09',
+    name: 'StudyNotion',
+    type: 'MERN learning platform',
+    summary:
+      'A course marketplace where instructors publish video courses and students pay with Razorpay, watch lectures and track progress, with roles enforced in both API and UI.',
+    proof: ['67 end-to-end API checks', 'Razorpay + Cloudinary + SMTP', 'Email-OTP sign-up'],
+    stack: ['React 18', 'Node.js', 'MongoDB'],
+    href: 'https://github.com/Ashu2621/studynotion-fullstack',
+    demo: 'https://studynotion-fullstack-26c4.vercel.app',
+    tags: ['Full-stack'],
+  },
 ];
 
 const stats = [
@@ -247,8 +303,9 @@ export default function Home() {
           <p className="eyebrow">Selected engineering</p>
           <h2>Systems with proof,<br />not just polish.</h2>
           <p>
-            Four builds chosen for the engineering decisions underneath them:
-            concurrency, recovery, traceability, and controlled automation.
+            Nine builds across backend, full-stack and AI, each chosen for the
+            engineering decisions underneath it: concurrency, recovery,
+            traceability, and controlled automation.
           </p>
         </div>
 

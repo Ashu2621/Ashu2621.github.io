@@ -18,7 +18,7 @@ export type Project = {
   tags: string[];
 };
 
-const FILTERS = ['All', 'AI agents', 'Backend', 'Infrastructure'] as const;
+const FILTERS = ['All', 'AI agents', 'Backend', 'Full-stack', 'Infrastructure'] as const;
 type Filter = (typeof FILTERS)[number];
 
 function trackPointer(event: PointerEvent<HTMLElement>) {
