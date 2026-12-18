@@ -278,7 +278,7 @@ export default function Home() {
                 <ul>
                   <li><strong>14</strong> containerized benchmark tasks (Python, Docker)</li>
                   <li><strong>Tamper-resistant</strong> verifiers with held-out cases and attack tests</li>
-                  <li><strong>Release gates</strong>: independent references, ablations, tolerance calibration</li>
+                  <li><strong>Release gates</strong> with independent references, ablations, tolerance calibration</li>
                 </ul>
               </div>
             </article>
