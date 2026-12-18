@@ -112,7 +112,7 @@ const stack = [
   'PyTorch',
 ];
 
-const heroWords = ['dependable products.', 'payment ledgers.', 'LLM serving.', 'agent evaluation.'];
+const heroWords = ['real products.', 'safe payments.', 'LLM serving.', 'agent evals.'];
 
 const delay = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
 
@@ -149,7 +149,7 @@ export default function Home() {
           </p>
           <h1>
             I engineer the systems behind{' '}
-            <span className="visually-hidden">dependable products.</span>
+            <span className="visually-hidden">real products.</span>
             <em>
               <RotatingText words={heroWords} />
             </em>
