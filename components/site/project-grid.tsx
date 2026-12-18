@@ -15,6 +15,7 @@ export type Project = {
   stack: string[];
   href: string;
   demo?: string;
+  caseStudy?: string;
   tags: string[];
 };
 
@@ -97,6 +98,11 @@ export function ProjectGrid({ projects }: { projects: Project[] }) {
                 ))}
               </div>
               <div className="project-links">
+                {project.caseStudy ? (
+                  <a className="demo-link" href={project.caseStudy} target="_blank" rel="noreferrer">
+                    Case study <ExternalLink aria-hidden="true" />
+                  </a>
+                ) : null}
                 {project.demo ? (
                   <a className="demo-link" href={project.demo} target="_blank" rel="noreferrer">
                     Live <ExternalLink aria-hidden="true" />

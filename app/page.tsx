@@ -21,6 +21,18 @@ import { SiteEffects } from '@/components/site/site-effects';
 const projects: Project[] = [
   {
     index: '01',
+    name: 'Promotion Evidence Platform',
+    type: 'Evidence-grounded document agent',
+    summary:
+      'Turns uploaded PDFs, DOCX and KPI CSVs into a promotion packet where every claim cites an exact source quote, a reviewer approves it, and SuperDocs edits and exports the document.',
+    proof: ['101 Python tests · CI green', 'Killed process resumes in 18 ms', 'Hash-chained audit trail'],
+    stack: ['Python', 'LangGraph', 'Kafka', 'React'],
+    href: 'https://github.com/Ashu2621/promotion-evidence-platform',
+    caseStudy: 'https://www.linkedin.com/pulse/what-took-make-promotion-packet-agent-refuse-claims-ashutosh-sharma-bxhhc/',
+    tags: ['AI agents', 'Full-stack', 'Backend'],
+  },
+  {
+    index: '02',
     name: 'Ops Copilot',
     type: 'Agentic reliability system',
     summary:
@@ -32,7 +44,7 @@ const projects: Project[] = [
     tags: ['AI agents', 'Backend'],
   },
   {
-    index: '02',
+    index: '03',
     name: 'GullakX',
     type: 'Wallet ledger microservices',
     summary:
@@ -43,7 +55,7 @@ const projects: Project[] = [
     tags: ['Backend'],
   },
   {
-    index: '03',
+    index: '04',
     name: 'LMOps',
     type: 'LLM serving infrastructure',
     summary:
@@ -55,7 +67,7 @@ const projects: Project[] = [
     tags: ['Infrastructure'],
   },
   {
-    index: '04',
+    index: '05',
     name: 'Weather Advisory Bot',
     type: 'Policy-grounded agent',
     summary:
@@ -67,7 +79,7 @@ const projects: Project[] = [
     tags: ['AI agents', 'Infrastructure'],
   },
   {
-    index: '05',
+    index: '06',
     name: 'Finance Core System',
     type: 'Full-stack finance platform',
     summary:
@@ -78,7 +90,7 @@ const projects: Project[] = [
     tags: ['Full-stack', 'Backend'],
   },
   {
-    index: '06',
+    index: '07',
     name: 'Omya Hospital ERP',
     type: 'Clinical operations platform',
     summary:
@@ -89,7 +101,7 @@ const projects: Project[] = [
     tags: ['Full-stack', 'Backend'],
   },
   {
-    index: '07',
+    index: '08',
     name: 'Commerce Platform',
     type: 'E-commerce backend',
     summary:
@@ -100,7 +112,7 @@ const projects: Project[] = [
     tags: ['Backend', 'Infrastructure'],
   },
   {
-    index: '08',
+    index: '09',
     name: 'Auction Core',
     type: 'Real-time auction engine',
     summary:
@@ -111,7 +123,7 @@ const projects: Project[] = [
     tags: ['Backend'],
   },
   {
-    index: '09',
+    index: '10',
     name: 'StudyNotion',
     type: 'MERN learning platform',
     summary:
@@ -303,7 +315,7 @@ export default function Home() {
           <p className="eyebrow">Selected engineering</p>
           <h2>Systems with proof,<br />not just polish.</h2>
           <p>
-            Nine builds across backend, full-stack and AI, each chosen for the
+            Ten builds across backend, full-stack and AI, each chosen for the
             engineering decisions underneath it: concurrency, recovery,
             traceability, and controlled automation.
           </p>
