@@ -1,7 +1,7 @@
+import type { CSSProperties } from 'react';
 import {
   ArrowDownRight,
   ArrowUpRight,
-  CheckCircle2,
   Code2,
   Download,
   GitBranch,
@@ -12,9 +12,13 @@ import {
   TerminalSquare,
 } from 'lucide-react';
 
-import { Badge } from '@/components/ui/badge';
+import { CopyEmail } from '@/components/site/copy-email';
+import { CountUp } from '@/components/site/count-up';
+import { ProjectGrid, type Project } from '@/components/site/project-grid';
+import { RotatingText } from '@/components/site/rotating-text';
+import { SiteEffects } from '@/components/site/site-effects';
 
-const projects = [
+const projects: Project[] = [
   {
     index: '01',
     name: 'Ops Copilot',
@@ -24,6 +28,8 @@ const projects = [
     proof: ['152 tests · 16/16 evals', '~3 ms SQL, 0 LLM tokens', 'Two-person refund approval'],
     stack: ['TypeScript', 'LangGraph', 'MCP'],
     href: 'https://github.com/Ashu2621/ops-copilot',
+    demo: 'https://ops-copilot-26od.onrender.com',
+    tags: ['AI agents', 'Backend'],
   },
   {
     index: '02',
@@ -34,6 +40,7 @@ const projects = [
     proof: ['53 tests', '20 concurrent transfers, zero drift', 'Transactional outbox'],
     stack: ['Java 21', 'Spring Boot', 'Kafka'],
     href: 'https://github.com/Ashu2621/gullakx-fintech-microservices',
+    tags: ['Backend'],
   },
   {
     index: '03',
@@ -44,6 +51,8 @@ const projects = [
     proof: ['6.9× throughput at 16 requests', 'ONNX + TorchScript parity', '150 tests'],
     stack: ['Python', 'PyTorch', 'FastAPI'],
     href: 'https://github.com/Ashu2621/lmops',
+    demo: 'https://lmops-rc2c.onrender.com/docs',
+    tags: ['Infrastructure'],
   },
   {
     index: '04',
@@ -54,7 +63,17 @@ const projects = [
     proof: ['27 offline evals in CI', 'p95 217 ms load test', 'Postgres advisory-lock fix'],
     stack: ['Python', 'LangGraph', 'FastAPI'],
     href: 'https://github.com/Ashu2621/weather-advisory-bot',
+    demo: 'https://weather-advisory-bot-5evh.onrender.com',
+    tags: ['AI agents', 'Infrastructure'],
   },
+];
+
+const stats = [
+  { value: 152, label: 'automated tests in Ops Copilot' },
+  { value: 52, label: 'terminal tasks built for AI agents' },
+  { value: 14, label: 'benchmark tasks at Turing' },
+  { value: 6.9, decimals: 1, suffix: '×', label: 'LLM serving throughput gain' },
+  { value: 184, label: 'LeetCode problems solved' },
 ];
 
 const capabilities = [
@@ -62,19 +81,19 @@ const capabilities = [
     icon: Network,
     number: '01',
     title: 'Distributed systems',
-    copy: 'Concurrency control, durable workflows, idempotency, queues, ledgers, and failure recovery.',
+    copy: 'Concurrency control, idempotency, row locking, transactional outboxes, ledgers, and failure recovery.',
   },
   {
     icon: TerminalSquare,
     number: '02',
     title: 'Backend platforms',
-    copy: 'Typed APIs, secure service boundaries, data integrity, caching, and observable deployments.',
+    copy: 'Typed APIs, secure service boundaries, data integrity, Docker, CI/CD, and observable deployments.',
   },
   {
     icon: ShieldCheck,
     number: '03',
     title: 'Applied AI systems',
-    copy: 'Tool calling, RAG, MCP, evaluations, guardrails, and explicit human approval for risky actions.',
+    copy: 'Tool calling, MCP, LLM serving, evaluations, tamper-resistant verifiers, and human approval for risky actions.',
   },
 ];
 
@@ -89,11 +108,19 @@ const stack = [
   'Kafka',
   'Docker',
   'GitHub Actions',
+  'LangGraph',
+  'PyTorch',
 ];
+
+const heroWords = ['dependable products.', 'payment ledgers.', 'LLM serving.', 'agent evaluation.'];
+
+const delay = (ms: number) => ({ '--d': `${ms}ms` }) as CSSProperties;
 
 export default function Home() {
   return (
     <main>
+      <SiteEffects />
+
       <header className="site-header">
         <a className="brand" href="#top" aria-label="Ashutosh Sharma, back to top">
           <span className="brand-mark">AS</span>
@@ -112,15 +139,20 @@ export default function Home() {
         <a className="header-cta" href="/ashutosh-sharma-resume.pdf" download>
           Résumé <Download aria-hidden="true" />
         </a>
+        <span className="scroll-progress" aria-hidden="true" />
       </header>
 
-      <section className="hero section-shell" id="top">
+      <section className="hero section-shell" id="top" data-spotlight>
         <div className="hero-copy">
           <p className="eyebrow">
-            <span className="status-dot" /> Noida, India · Engineering reliable systems
+            <span className="status-dot" /> Noida, India · Open to backend roles
           </p>
           <h1>
-            I engineer the systems behind <em>dependable products.</em>
+            I engineer the systems behind{' '}
+            <span className="visually-hidden">dependable products.</span>
+            <em>
+              <RotatingText words={heroWords} />
+            </em>
           </h1>
           <p className="hero-lede">
             Backend engineer (Python, Java, TypeScript) building tested, deployed
@@ -155,26 +187,26 @@ export default function Home() {
             <span className="system-live"><i /> healthy</span>
           </div>
           <div className="system-flow">
-            <div className="flow-node flow-node-main">
+            <div className="flow-node flow-node-main" style={delay(0)}>
               <span>01</span>
               <strong>Typed API</strong>
               <small>validated request boundary</small>
             </div>
             <div className="flow-rail"><i /><i /><i /></div>
             <div className="flow-grid">
-              <div className="flow-node">
+              <div className="flow-node" style={delay(900)}>
                 <span>02</span>
                 <strong>Domain core</strong>
                 <small>deterministic business rules</small>
               </div>
-              <div className="flow-node">
+              <div className="flow-node" style={delay(1500)}>
                 <span>03</span>
                 <strong>Event layer</strong>
                 <small>durable retries + outbox</small>
               </div>
             </div>
             <div className="flow-rail"><i /><i /><i /></div>
-            <div className="flow-node flow-node-accent">
+            <div className="flow-node flow-node-accent" style={delay(2400)}>
               <span>04</span>
               <strong>Observability</strong>
               <small>metrics · traces · recovery</small>
@@ -188,15 +220,30 @@ export default function Home() {
       </section>
 
       <section className="marquee" aria-label="Technology stack">
-        <div>
-          {stack.map((item) => (
-            <span key={item}>{item}<i>+</i></span>
+        <div className="marquee-track">
+          {[0, 1].map((copy) => (
+            <div className="marquee-group" key={copy} aria-hidden={copy === 1 ? true : undefined}>
+              {stack.map((item) => (
+                <span key={item}>{item}<i>+</i></span>
+              ))}
+            </div>
           ))}
         </div>
       </section>
 
+      <section className="stats section-shell" aria-label="Numbers from my work">
+        {stats.map((stat, i) => (
+          <div className="stat" key={stat.label} data-reveal style={delay(i * 80)}>
+            <strong>
+              <CountUp value={stat.value} decimals={stat.decimals} suffix={stat.suffix} />
+            </strong>
+            <span>{stat.label}</span>
+          </div>
+        ))}
+      </section>
+
       <section className="work section-shell" id="work">
-        <div className="section-intro">
+        <div className="section-intro" data-reveal>
           <p className="eyebrow">Selected engineering</p>
           <h2>Systems with proof,<br />not just polish.</h2>
           <p>
@@ -205,44 +252,18 @@ export default function Home() {
           </p>
         </div>
 
-        <div className="projects-list">
-          {projects.map((project) => (
-            <article className="project-card" key={project.name}>
-              <div className="project-topline">
-                <span>{project.index} / 04</span>
-                <span>{project.type}</span>
-              </div>
-              <h3>{project.name}</h3>
-              <p>{project.summary}</p>
-              <ul className="proof-list" aria-label={`${project.name} engineering proof`}>
-                {project.proof.map((item) => (
-                  <li key={item}><CheckCircle2 aria-hidden="true" />{item}</li>
-                ))}
-              </ul>
-              <div className="project-bottom">
-                <div className="project-stack">
-                  {project.stack.map((item) => (
-                    <Badge variant="outline" key={item}>{item}</Badge>
-                  ))}
-                </div>
-                <a href={project.href} target="_blank" rel="noreferrer" aria-label={`View ${project.name} on GitHub`}>
-                  <ArrowUpRight aria-hidden="true" />
-                </a>
-              </div>
-            </article>
-          ))}
-        </div>
+        <ProjectGrid projects={projects} />
       </section>
 
       <section className="expertise section-shell" id="expertise">
-        <div className="section-intro compact">
+        <div className="section-intro compact" data-reveal>
           <p className="eyebrow">Core expertise</p>
           <h2>Built across the whole operational surface.</h2>
         </div>
 
         <div className="capability-grid">
-          {capabilities.map(({ icon: Icon, number, title, copy }) => (
-            <article className="capability" key={title}>
+          {capabilities.map(({ icon: Icon, number, title, copy }, i) => (
+            <article className="capability" key={title} data-reveal data-spotlight style={delay(i * 110)}>
               <div className="capability-icon"><Icon aria-hidden="true" /></div>
               <span>{number}</span>
               <h3>{title}</h3>
@@ -253,14 +274,14 @@ export default function Home() {
       </section>
 
       <section className="experience section-shell" id="experience">
-        <div className="section-intro compact">
+        <div className="section-intro compact" data-reveal>
           <p className="eyebrow">Experience + education</p>
           <h2>Evaluation rigor meets backend ownership.</h2>
         </div>
 
         <div className="experience-grid">
           <div className="timeline">
-            <article className="timeline-item">
+            <article className="timeline-item" data-reveal>
               <div className="timeline-marker"><span>Now</span></div>
               <div className="timeline-content">
                 <div className="timeline-heading">
@@ -283,7 +304,7 @@ export default function Home() {
               </div>
             </article>
 
-            <article className="timeline-item">
+            <article className="timeline-item" data-reveal>
               <div className="timeline-marker"><span>2026</span></div>
               <div className="timeline-content">
                 <div className="timeline-heading">
@@ -306,7 +327,7 @@ export default function Home() {
               </div>
             </article>
 
-            <article className="timeline-item">
+            <article className="timeline-item" data-reveal>
               <div className="timeline-marker"><span>2023</span></div>
               <div className="timeline-content">
                 <div className="timeline-heading">
@@ -324,15 +345,10 @@ export default function Home() {
             </article>
           </div>
 
-          <aside className="education-card" aria-label="Education">
+          <aside className="education-card" aria-label="Education" data-reveal data-spotlight style={delay(120)}>
             <div className="education-head">
               <span>Academic foundation</span>
-              <span>03 programs</span>
-            </div>
-            <div className="education-item">
-              <time>2025 — Present</time>
-              <h3>Postgraduate Program, Computer Science</h3>
-              <p>Scaler Neovarsity · Woolf</p>
+              <span>02 programs</span>
             </div>
             <div className="education-item">
               <time>2023 — 2025</time>
@@ -353,12 +369,12 @@ export default function Home() {
       </section>
 
       <section className="about section-shell" id="about">
-        <div className="about-title">
+        <div className="about-title" data-reveal>
           <p className="eyebrow">Profile</p>
           <h2>Engineering with ownership.</h2>
         </div>
 
-        <div className="about-copy">
+        <div className="about-copy" data-reveal style={delay(120)}>
           <p className="about-lede">
             I work from the data model outward—making invariants explicit, APIs
             predictable, and failures recoverable before adding complexity or a model.
@@ -376,10 +392,11 @@ export default function Home() {
         </div>
       </section>
 
-      <section className="contact section-shell">
-        <p className="eyebrow">Connect</p>
-        <h2>Let’s build systems that hold up in production.</h2>
-        <div className="contact-links">
+      <section className="contact section-shell" data-spotlight>
+        <p className="eyebrow" data-reveal>Connect</p>
+        <h2 data-reveal style={delay(80)}>Let’s build systems that hold up in production.</h2>
+        <div className="contact-links" data-reveal style={delay(160)}>
+          <CopyEmail email="ashutosh.kims0@gmail.com" />
           <a href="https://github.com/Ashu2621" target="_blank" rel="noreferrer">
             <GitBranch aria-hidden="true" /> GitHub <ArrowUpRight aria-hidden="true" />
           </a>
